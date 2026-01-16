@@ -96,16 +96,9 @@ body{
     white-space:nowrap;
 }
 
-/* ✅ TITLE SCROLL ANIMATION */
 @keyframes titleUp{
-    from{
-        bottom:-120px;
-        opacity:0;
-    }
-    to{
-        bottom:50%;
-        opacity:1;
-    }
+    from{bottom:-120px;opacity:0;}
+    to{bottom:50%;opacity:1;}
 }
 
 .title-top{
@@ -148,14 +141,29 @@ body{
     transition:opacity 1.5s ease;
 }
 
-/* TEXT */
+/* ✍️ TEXT – UPDATED LOOK */
 #cardText{
     padding:42px;
-    font-family:'Pacifico',cursive;
+    font-family:'Pacifico',sans-serif;
     font-size:2em;
-    color:red;
+    line-height:1.8;
+    color:#7a2e2e;
     opacity:0;
     transition:opacity 1.5s ease;
+}
+
+/* 📅 DATE FLASH */
+#dateFlash{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-family:'Pacifico',sans-serif;
+    font-size:3em;
+    color: #7a2e2e;
+    opacity:0;
+    z-index:50;
+    transition:opacity 1s ease;
 }
 
 .show #cardImg,
@@ -169,9 +177,12 @@ body{
 
 <!-- ❤️ HEARTS -->
 <div class="heart left">❤️</div>
-<div class="heart left" style="animation-delay:2s">💖</div>
+<div class="heart left" style="animation-delay:2s">❤️</div>
+<div class="heart left" style="animation-delay:4s">💖</div>
+
 <div class="heart right">❤️</div>
-<div class="heart right" style="animation-delay:3s">💖</div>
+<div class="heart right" style="animation-delay:3s">❤️</div>
+<div class="heart right" style="animation-delay:5s">💖</div>
 
 <!-- 🎆 FIREWORKS -->
 <div id="fireworks"></div>
@@ -185,11 +196,11 @@ body{
     Forever Yours ❤️
 </div>
 
-<!-- 🌑 BLACK -->
 <div id="black"></div>
-
-<!-- 🕒 TITLE -->
 <div id="timelineTitle">Our Love Timeline ❤️</div>
+
+<!-- 📅 DATE -->
+<div id="dateFlash"></div>
 
 <!-- 💳 CARD -->
 <div id="card">
@@ -222,16 +233,15 @@ function createFirework(){
     }
 }
 
-/* STORY DATA */
+/* STORY DATA (TEXT UNCHANGED ❤️) */
 const story=[
- {img:"images/WhatsApp Image 2026-01-16 at 16.18.43.jpeg", text:"First message — ek simple sa dm the...par itna aage tak aa jayege socha nahi tha ❤️<br>"},
- {img:"images/WhatsApp Image 2026-01-15 at 15.51.51.jpeg", text:"First pic together — shyness the...thoda sa dar bhe tha...maan me bhaut kuch chal raha tha...ke bolu ya na bolu...kahi pitayi na karde 🫠"},
- {img:"images/WhatsApp Image 2026-01-15 at 16.13.53.jpeg", text:"First Time Holding Hands — forever moment...isko karte hue meri heart beat alag he speed me the...and hn iske baad akgim me jake propose bhe kar diya tha 💕 "},
- {img:"images/WhatsApp Image 2026-01-16 at 16.42.52.jpeg", text:"First Time sath me ghumne jana — Opulent mall gaye the maje kiye the and kafi jana tha ek dusre ko 🫠"},
- {img:"images/WhatsApp Image 2026-01-15 at 15.51.51.jpeg", text:"Mera Bithday gift  — Virat Kohli and Shinchan...abhi bhe rakhe hue hai samaal kar"},
- {img:"images/WhatsApp Image 2026-01-15 at 15.51.51.jpeg", text:"Diwali Fair  — Tumhare liye jeeta tha ek keychain...rakha hai ya fakh diya???😂"},
- {img:"images/WhatsApp Image 2026-01-16 at 16.53.43.jpeg", text:"Tumhara Necklace  — Samaal ke rakhna... varna pitti pitti tam tam ho jayegi"},
- 
+ {date:"💌 20-April-2025", img:"images/WhatsApp Image 2026-01-16 at 16.18.43.jpeg", text:"First message — ek simple sa dm the...par itna aage tak aa jayege socha nahi tha ❤️<br>"},
+ {date:"📸 31-July-2025", img:"images/WhatsApp Image 2026-01-15 at 15.51.51.jpeg", text:"First pic together — shyness the...thoda sa dar bhe tha...maan me bhaut kuch chal raha tha...ke bolu ya na bolu...kahi pitayi na karde 🫠"},
+ {date:"🤝 31-July-2025", img:"images/WhatsApp Image 2026-01-15 at 16.13.53.jpeg", text:"First Time Holding Hands — forever moment...isko karte hue meri heart beat alag he speed me the...and hn iske baad akgim me jake propose bhe kar diya tha 💕"},
+ {date:"🛍️ 18-Aug-2025", img:"images/WhatsApp Image 2026-01-16 at 16.42.52.jpeg", text:"First Time sath me ghumne jana — Opulent mall gaye the maje kiye the and kafi jana tha ek dusre ko 🫠"},
+ {date:"🎁 25-Sept-2025", img:"images/WhatsApp Image 2026-01-15 at 15.51.51.jpeg", text:"Mera Bithday gift  — Virat Kohli and Shinchan...abhi bhe rakhe hue hai samaal kar"},
+ {date:"🪔 18-0ct-2025", img:"images/WhatsApp Image 2026-01-15 at 15.51.51.jpeg", text:"Diwali Fair  — Tumhare liye jeeta tha ek keychain...rakha hai ya fakh diya???😂"},
+ {date:"💍 28-Nov-2025", img:"images/WhatsApp Image 2026-01-16 at 16.53.43.jpeg", text:"Tumhara Necklace  — Samaal ke rakhna... varna pitti pitti tam tam ho jayegi"}
 ];
 
 const msg=document.getElementById("message");
@@ -240,10 +250,10 @@ const title=document.getElementById("timelineTitle");
 const card=document.getElementById("card");
 const img=document.getElementById("cardImg");
 const text=document.getElementById("cardText");
+const dateFlash=document.getElementById("dateFlash");
 
 let index=0;
 
-/* FLOW */
 msg.addEventListener("animationend",()=>{
     black.style.opacity=1;
 
@@ -260,22 +270,30 @@ msg.addEventListener("animationend",()=>{
 });
 
 function startTimeline(){
-    showCard();
+    showItem();
     setInterval(()=>{
         card.classList.add("hide");
         setTimeout(()=>{
             card.classList.remove("hide");
             index=(index+1)%story.length;
-            showCard();
-        },2000);
-    },5000);
+            showItem();
+        },3000);
+    },9000);
 }
 
-function showCard(){
-    img.src=story[index].img;
-    text.innerHTML=story[index].text;
-    card.classList.add("show");
-    setTimeout(()=>card.classList.remove("show"),3000);
+function showItem(){
+    dateFlash.innerHTML=story[index].date;
+    dateFlash.style.opacity=1;
+
+    setTimeout(()=>{
+        dateFlash.style.opacity=0;
+
+        img.src=story[index].img;
+        text.innerHTML=story[index].text;
+        card.classList.add("show");
+
+        setTimeout(()=>card.classList.remove("show"),7000);
+    },2000);
 }
 </script>
 
