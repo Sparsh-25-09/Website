@@ -35,27 +35,33 @@ body {
     100% { transform: translateY(-120vh); opacity: 0; }
 }
 
-/* 🎆 Fireworks */
+/* 🎆 Fireworks container */
 #fireworks {
     position: fixed;
     inset: 0;
     pointer-events: none;
+    z-index: 1;
 }
 
+/* 🔥 Real firework spark */
 .spark {
     position: absolute;
-    width: 6px;
-    height: 6px;
-    background: gold;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    animation: explode 1.2s ease-out forwards;
+    background: radial-gradient(circle, white, transparent);
+    box-shadow: 0 0 18px currentColor;
+    animation: explode 1.4s ease-out forwards;
 }
 
 @keyframes explode {
-    from { opacity: 1; transform: scale(1); }
-    to {
+    0% {
+        transform: translate(0,0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0.2);
         opacity: 0;
-        transform: translate(var(--x), var(--y)) scale(0);
     }
 }
 
@@ -69,6 +75,7 @@ body {
     font-size: 2.2em;
     line-height: 1.6;
     animation: scrollUp 18s linear forwards;
+    z-index: 2;
 }
 
 @keyframes scrollUp {
@@ -91,19 +98,23 @@ body {
     position: fixed;
     top: 50%;
     left: 50%;
-    width: 500px;
-    height: 320px;
+    width: 520px;
+    height: 340px;
     display: flex;
     transform: translate(-50%, -50%) scale(0);
     transition: transform 1.5s ease;
     z-index: 10;
-    perspective: 1000px;
+    perspective: 1200px;
 }
 
 .page {
     width: 50%;
     height: 100%;
     background: #f5e1c8;
+}
+
+.left-page {
+    background: #e6c9a8;
 }
 
 .right-page {
@@ -133,7 +144,7 @@ body {
     width: 280px;
     border-radius: 20px;
     box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-    transform: translateX(-120px);
+    transform: translateX(-140px);
     opacity: 0;
     transition: all 1.5s ease;
 }
@@ -143,7 +154,7 @@ body {
     font-family: 'Pacifico', cursive;
     font-size: 1.6em;
     color: white;
-    transform: translateX(120px);
+    transform: translateX(140px);
     opacity: 0;
     transition: all 1.5s ease;
 }
@@ -158,7 +169,7 @@ body {
 
 <body>
 
-<!-- ❤️ Hearts -->
+<!-- ❤️ Floating hearts -->
 <div class="heart left">❤️</div>
 <div class="heart left" style="animation-delay:2s">❤️</div>
 <div class="heart left" style="animation-delay:4s">💖</div>
@@ -170,7 +181,7 @@ body {
 <!-- 🎆 Fireworks -->
 <div id="fireworks"></div>
 
-<!-- 💌 Message -->
+<!-- 💌 Scrolling Message -->
 <div id="message">
     From the moment you came into my life ❤️<br><br>
     Every smile of yours became my happiness ✨<br><br>
@@ -188,7 +199,7 @@ body {
     <div class="page right-page"></div>
 </div>
 
-<!-- 🖼️ Final memory -->
+<!-- 🖼️ Final memory section -->
 <div id="memorySection">
     <img src="your-image.jpg" id="memoryImage">
     <div id="memoryText">
@@ -196,36 +207,45 @@ body {
         <p>
             💬 First message: You did<br><br>
             ☕ First meet: That shy smile<br><br>
-            💖 First love: Forever moment
+            💖 First love: Forever moment<br><br>
+            ♾️ And this is just the beginning…
         </p>
     </div>
 </div>
 
 <script>
-/* Fireworks */
-setInterval(createFirework, 400);
+/* 🎆 Fireworks loop */
+setInterval(createFirework, 500);
+
 function createFirework() {
     const fw = document.getElementById("fireworks");
     const x = Math.random() * window.innerWidth;
-    const y = Math.random() * window.innerHeight / 2;
+    const y = Math.random() * window.innerHeight * 0.5;
 
-    for (let i = 0; i < 20; i++) {
-        const s = document.createElement("div");
-        s.className = "spark";
-        s.style.left = x + "px";
-        s.style.top = y + "px";
+    const colors = [
+        "#ff0", "#ff4b5c", "#00eaff",
+        "#ffffff", "#ff9a00", "#ff66ff"
+    ];
 
-        const a = Math.random() * Math.PI * 2;
-        const d = Math.random() * 150;
-        s.style.setProperty("--x", Math.cos(a) * d + "px");
-        s.style.setProperty("--y", Math.sin(a) * d + "px");
+    for (let i = 0; i < 45; i++) {
+        const spark = document.createElement("div");
+        spark.className = "spark";
+        spark.style.left = x + "px";
+        spark.style.top = y + "px";
 
-        fw.appendChild(s);
-        setTimeout(() => s.remove(), 1200);
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 220 + 60;
+
+        spark.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        spark.style.setProperty("--y", Math.sin(angle) * distance + "px");
+        spark.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+        fw.appendChild(spark);
+        setTimeout(() => spark.remove(), 1400);
     }
 }
 
-/* Sequence after message */
+/* 🎬 Sequence after message scroll */
 const msg = document.getElementById("message");
 const black = document.getElementById("blackScreen");
 const book = document.getElementById("book");
@@ -241,8 +261,6 @@ msg.addEventListener("animationend", () => {
             book.classList.add("open");
 
             setTimeout(() => {
-                document.body.style.background =
-                    "linear-gradient(to bottom, #ff758c, #ff7eb3)";
                 black.style.opacity = "0";
                 memory.style.opacity = "1";
                 memory.classList.add("showMemory");
