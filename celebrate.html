@@ -7,181 +7,176 @@
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
 
 <style>
-body {
-    margin: 0;
-    height: 100vh;
-    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
-    overflow: hidden;
-    font-family: 'Poppins', sans-serif;
-    color: white;
-    transition: background 2s ease;
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(to bottom,#ff758c,#ff7eb3);
+    color:white;
 }
 
-/* ❤️ Floating hearts */
-.heart {
-    position: absolute;
-    bottom: -60px;
-    font-size: 3em;
-    animation: floatUp 8s linear infinite;
-    opacity: 0.8;
-    color: #8b0000;
+/* ❤️ FLOATING HEARTS */
+.heart{
+    position:absolute;
+    bottom:-60px;
+    font-size:3em;
+    animation:floatUp 8s linear infinite;
+    opacity:.85;
+    z-index:1;
 }
-.left { left: 40px; }
-.right { right: 40px; }
+.left{left:40px;}
+.right{right:40px;}
 
-@keyframes floatUp {
-    0% { transform: translateY(0); opacity: 0; }
-    10% { opacity: 1; }
-    100% { transform: translateY(-120vh); opacity: 0; }
-}
-
-/* 🎆 Fireworks container */
-#fireworks {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(-120vh);opacity:0;}
 }
 
-/* 🔥 Real firework spark */
-.spark {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: radial-gradient(circle, white, transparent);
-    box-shadow: 0 0 18px currentColor;
-    animation: explode 1.4s ease-out forwards;
+/* 🎆 FIREWORKS */
+#fireworks{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
 }
-
-@keyframes explode {
-    0% {
-        transform: translate(0,0) scale(1);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(var(--x), var(--y)) scale(0.2);
-        opacity: 0;
+.spark{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:radial-gradient(circle,white,transparent);
+    box-shadow:0 0 18px currentColor;
+    animation:explode 1.4s ease-out forwards;
+}
+@keyframes explode{
+    to{
+        transform:translate(var(--x),var(--y)) scale(.2);
+        opacity:0;
     }
 }
 
-/* 💌 Scrolling Message */
-#message {
-    position: fixed;
-    bottom: -100%;
-    width: 100%;
-    text-align: center;
-    font-family: 'Pacifico', cursive;
-    font-size: 2.2em;
-    line-height: 1.6;
-    animation: scrollUp 18s linear forwards;
-    z-index: 2;
+/* 💌 MESSAGE */
+#message{
+    position:fixed;
+    bottom:-100%;
+    width:100%;
+    text-align:center;
+    font-family:'Pacifico',cursive;
+    font-size:2.2em;
+    line-height:1.6;
+    animation:scrollUp 18s linear forwards;
+    z-index:2;
+}
+@keyframes scrollUp{
+    to{bottom:120%;}
 }
 
-@keyframes scrollUp {
-    from { bottom: -100%; }
-    to { bottom: 120%; }
+/* 🌑 BLACK SCREEN */
+#black{
+    position:fixed;
+    inset:0;
+    background:black;
+    opacity:0;
+    transition:opacity 2s ease;
+    z-index:5;
 }
 
-/* 🌑 Black screen */
-#blackScreen {
-    position: fixed;
-    inset: 0;
-    background: black;
-    opacity: 0;
-    transition: opacity 2s ease;
-    z-index: 5;
+/* 🕒 TIMELINE TITLE */
+#timelineTitle{
+    position:fixed;
+    left:50%;
+    bottom:-120px;
+    transform:translateX(-50%);
+    font-family:'Pacifico',cursive;
+    font-size:3.4em;
+    opacity:0;
+    z-index:30;
+    white-space:nowrap;
 }
 
-/* 📖 Book */
-#book {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    width: 520px;
-    height: 340px;
-    display: flex;
-    transform: translate(-50%, -50%) scale(0);
-    transition: transform 1.5s ease;
-    z-index: 10;
-    perspective: 1200px;
+/* ✅ TITLE SCROLL ANIMATION */
+@keyframes titleUp{
+    from{
+        bottom:-120px;
+        opacity:0;
+    }
+    to{
+        bottom:50%;
+        opacity:1;
+    }
 }
 
-.page {
-    width: 50%;
-    height: 100%;
-    background: #f5e1c8;
+.title-top{
+    top:4%;
+    bottom:auto;
 }
 
-.left-page {
-    background: #e6c9a8;
+/* 💳 FIXED CARD */
+#card{
+    position:fixed;
+    top:55%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    width:900px;
+    height:480px;
+    display:flex;
+    border-radius:22px;
+    overflow:hidden;
+    background:#fff3cc;
+    transition:transform 1.5s ease;
+    z-index:10;
 }
 
-.right-page {
-    transform-origin: left;
-    transform: rotateY(90deg);
-    transition: transform 1.5s ease;
+/* CARD SIDES */
+.card-side{
+    width:50%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-.open .right-page {
-    transform: rotateY(0deg);
+/* IMAGE */
+#cardImg{
+    width:95%;
+    height:95%;
+    object-fit:cover;
+    border-radius:18px;
+    opacity:0;
+    transition:opacity 1.5s ease;
 }
 
-/* 🖼️ Final memory layout */
-#memorySection {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 60px;
-    opacity: 0;
-    transition: opacity 2s ease;
-    z-index: 15;
+/* TEXT */
+#cardText{
+    padding:42px;
+    font-family:'Pacifico',cursive;
+    font-size:2em;
+    color:red;
+    opacity:0;
+    transition:opacity 1.5s ease;
 }
 
-#memoryImage {
-    width: 280px;
-    border-radius: 20px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-    transform: translateX(-140px);
-    opacity: 0;
-    transition: all 1.5s ease;
-}
-
-#memoryText {
-    max-width: 420px;
-    font-family: 'Pacifico', cursive;
-    font-size: 1.6em;
-    color: white;
-    transform: translateX(140px);
-    opacity: 0;
-    transition: all 1.5s ease;
-}
-
-.showMemory #memoryImage,
-.showMemory #memoryText {
-    transform: translateX(0);
-    opacity: 1;
-}
+.show #cardImg,
+.show #cardText{opacity:1;}
+.hide #cardImg,
+.hide #cardText{opacity:0;}
 </style>
 </head>
 
 <body>
 
-<!-- ❤️ Floating hearts -->
+<!-- ❤️ HEARTS -->
 <div class="heart left">❤️</div>
-<div class="heart left" style="animation-delay:2s">❤️</div>
-<div class="heart left" style="animation-delay:4s">💖</div>
-
+<div class="heart left" style="animation-delay:2s">💖</div>
 <div class="heart right">❤️</div>
-<div class="heart right" style="animation-delay:3s">❤️</div>
-<div class="heart right" style="animation-delay:5s">💖</div>
+<div class="heart right" style="animation-delay:3s">💖</div>
 
-<!-- 🎆 Fireworks -->
+<!-- 🎆 FIREWORKS -->
 <div id="fireworks"></div>
 
-<!-- 💌 Scrolling Message -->
+<!-- 💌 MESSAGE -->
 <div id="message">
     From the moment you came into my life ❤️<br><br>
     Every smile of yours became my happiness ✨<br><br>
@@ -190,85 +185,93 @@ body {
     Forever Yours ❤️
 </div>
 
-<!-- 🌑 Black screen -->
-<div id="blackScreen"></div>
+<!-- 🌑 BLACK -->
+<div id="black"></div>
 
-<!-- 📖 Book -->
-<div id="book">
-    <div class="page left-page"></div>
-    <div class="page right-page"></div>
-</div>
+<!-- 🕒 TITLE -->
+<div id="timelineTitle">Our Love Timeline ❤️</div>
 
-<!-- 🖼️ Final memory section -->
-<div id="memorySection">
-    <img src="your-image.jpg" id="memoryImage">
-    <div id="memoryText">
-        <h2>Our First Chapter ❤️</h2>
-        <p>
-            💬 First message: You did<br><br>
-            ☕ First meet: That shy smile<br><br>
-            💖 First love: Forever moment<br><br>
-            ♾️ And this is just the beginning…
-        </p>
+<!-- 💳 CARD -->
+<div id="card">
+    <div class="card-side">
+        <img id="cardImg">
     </div>
+    <div class="card-side" id="cardText"></div>
 </div>
 
 <script>
-/* 🎆 Fireworks loop */
-setInterval(createFirework, 500);
-
-function createFirework() {
-    const fw = document.getElementById("fireworks");
-    const x = Math.random() * window.innerWidth;
-    const y = Math.random() * window.innerHeight * 0.5;
-
-    const colors = [
-        "#ff0", "#ff4b5c", "#00eaff",
-        "#ffffff", "#ff9a00", "#ff66ff"
-    ];
-
-    for (let i = 0; i < 45; i++) {
-        const spark = document.createElement("div");
-        spark.className = "spark";
-        spark.style.left = x + "px";
-        spark.style.top = y + "px";
-
-        const angle = Math.random() * Math.PI * 2;
-        const distance = Math.random() * 220 + 60;
-
-        spark.style.setProperty("--x", Math.cos(angle) * distance + "px");
-        spark.style.setProperty("--y", Math.sin(angle) * distance + "px");
-        spark.style.color = colors[Math.floor(Math.random() * colors.length)];
-
-        fw.appendChild(spark);
-        setTimeout(() => spark.remove(), 1400);
+/* 🎆 FIREWORK LOOP */
+setInterval(createFirework,500);
+function createFirework(){
+    const fw=document.getElementById("fireworks");
+    const x=Math.random()*innerWidth;
+    const y=Math.random()*innerHeight*0.5;
+    const colors=["#ff0","#ff4b5c","#00eaff","#fff","#ff9a00"];
+    for(let i=0;i<30;i++){
+        const s=document.createElement("div");
+        s.className="spark";
+        s.style.left=x+"px";
+        s.style.top=y+"px";
+        const a=Math.random()*Math.PI*2;
+        const d=Math.random()*220+60;
+        s.style.setProperty("--x",Math.cos(a)*d+"px");
+        s.style.setProperty("--y",Math.sin(a)*d+"px");
+        s.style.color=colors[Math.floor(Math.random()*colors.length)];
+        fw.appendChild(s);
+        setTimeout(()=>s.remove(),1400);
     }
 }
 
-/* 🎬 Sequence after message scroll */
-const msg = document.getElementById("message");
-const black = document.getElementById("blackScreen");
-const book = document.getElementById("book");
-const memory = document.getElementById("memorySection");
+/* STORY DATA */
+const story=[
+ {img:"images/WhatsApp Image 2026-01-16 at 16.18.43.jpeg", text:"💬 First message — ek simple sa dm the...par itna aage tak aa jayege socha nahi tha ❤️<br>"},
+ {img:"images/WhatsApp Image 2026-01-15 at 15.51.51.jpeg", text:"☕ First pic together — shyness the...thoda sa dar bhe tha...maan me bhaut kuch chal raha tha...ke bolu ya na bolu...kahi pitayi na karde 🫠"},
+ {img:"images/WhatsApp Image 2026-01-15 at 16.13.53.jpeg", text:"💖 First Time Holding Hands — forever moment...isko karte hue meri heart beat alag he speed me the...and hn iske baad akgim me jake propose bhe kar diya tha 💕 "}
+];
 
-msg.addEventListener("animationend", () => {
-    black.style.opacity = "1";
+const msg=document.getElementById("message");
+const black=document.getElementById("black");
+const title=document.getElementById("timelineTitle");
+const card=document.getElementById("card");
+const img=document.getElementById("cardImg");
+const text=document.getElementById("cardText");
 
-    setTimeout(() => {
-        book.style.transform = "translate(-50%, -50%) scale(1)";
+let index=0;
 
-        setTimeout(() => {
-            book.classList.add("open");
+/* FLOW */
+msg.addEventListener("animationend",()=>{
+    black.style.opacity=1;
 
-            setTimeout(() => {
-                black.style.opacity = "0";
-                memory.style.opacity = "1";
-                memory.classList.add("showMemory");
-            }, 1800);
+    setTimeout(()=>{
+        title.style.animation="titleUp 2.5s ease forwards";
 
-        }, 1500);
-    }, 2000);
+        setTimeout(()=>{
+            title.classList.add("title-top");
+            black.style.opacity=0;
+            card.style.transform="translate(-50%,-50%) scale(1)";
+            startTimeline();
+        },5000);
+    },5000);
 });
+
+function startTimeline(){
+    showCard();
+    setInterval(()=>{
+        card.classList.add("hide");
+        setTimeout(()=>{
+            card.classList.remove("hide");
+            index=(index+1)%story.length;
+            showCard();
+        },2000);
+    },5000);
+}
+
+function showCard(){
+    img.src=story[index].img;
+    text.innerHTML=story[index].text;
+    card.classList.add("show");
+    setTimeout(()=>card.classList.remove("show"),3000);
+}
 </script>
 
 </body>
