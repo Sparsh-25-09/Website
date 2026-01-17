@@ -239,10 +239,11 @@ const story=[
  {date:"📸 31-July-2025", img:"images/WhatsApp Image 2026-01-15 at 15.51.51.jpeg", text:"First pic together — shyness the...thoda sa dar bhe tha...maan me bhaut kuch chal raha tha...ke bolu ya na bolu...kahi pitayi na karde 🫠"},
  {date:"🤝 31-July-2025", img:"images/WhatsApp Image 2026-01-15 at 16.13.53.jpeg", text:"First Time Holding Hands — forever moment...isko karte hue meri heart beat alag he speed me the...and hn iske baad akgim me jake propose bhe kar diya tha 💕"},
  {date:"🛍️ 18-Aug-2025", img:"images/WhatsApp Image 2026-01-16 at 16.42.52.jpeg", text:"First Time sath me ghumne jana — Opulent mall gaye the maje kiye the and kafi jana tha ek dusre ko 🫠"},
- {date:"🎁 25-Sept-2025", img:"images/WhatsApp Image 2026-01-15 at 15.51.51.jpeg", text:"Mera Bithday gift  — Virat Kohli and Shinchan...abhi bhe rakhe hue hai samaal kar"},
- {date:"🪔 18-0ct-2025", img:"images/WhatsApp Image 2026-01-15 at 15.51.51.jpeg", text:"Diwali Fair  — Tumhare liye jeeta tha ek keychain...rakha hai ya fakh diya???😂"},
+ {date:"🎁 25-Sept-2025", img:"images/WhatsApp Image 2026-01-17 at 11.28.34.jpeg", text:"Mera Bithday gift  — Virat Kohli and Shinchan...abhi bhe rakhe hue hai samaal kar"},
+ {date:"🪔 18-0ct-2025", img:"images/WhatsApp Image 2026-01-17 at 11.28.39.jpeg", text:"Diwali Fair  — Tumhare liye jeeta tha ek keychain...rakha hai ya fakh diya???😂"},
  {date:"💍 28-Nov-2025", img:"images/WhatsApp Image 2026-01-16 at 16.53.43.jpeg", text:"Tumhara Necklace  — Samaal ke rakhna... varna pitti pitti tam tam ho jayegi"}
 ];
+
 
 const msg=document.getElementById("message");
 const black=document.getElementById("black");
@@ -275,13 +276,18 @@ function startTimeline(){
         card.classList.add("hide");
         setTimeout(()=>{
             card.classList.remove("hide");
-            index=(index+1)%story.length;
+            index++;
             showItem();
         },3000);
     },9000);
 }
 
 function showItem(){
+
+    if(index === story.length){
+        window.location.href = "memories.html";
+        return;
+    }
     dateFlash.innerHTML=story[index].date;
     dateFlash.style.opacity=1;
 
