@@ -38,13 +38,12 @@ body{
 /* 💌 SCROLL MESSAGE */
 .scrollMsg{
     position:fixed;
-    bottom:-100%;
+    bottom:-250%;
     width:100%;
     text-align:center;
     font-family:'Pacifico',cursive;
     font-size:2.4em;
     line-height:1.6;
-    animation:scrollUp 14s linear forwards;
     z-index:3;
 }
 @keyframes scrollUp{
@@ -138,6 +137,8 @@ body{
 
 <div class="scrollMsg" id="msg2" style="display:none;">
     I was never good with words…<br><br>
+    and i surely shows you that I don't care much and not give u time<br><br>
+    i am bad in expressing the feelings<br><br>
     But with you, even my silence learned how to love ❤️<br><br>
 
     In these months, you became my favorite habit,<br><br> 
@@ -227,40 +228,48 @@ const title=document.getElementById("blackTitle");
 const msg2=document.getElementById("msg2");
 
 /* SEQUENCE */
+// RESET
+msg1.style.animation = "none";
+msg2.style.animation = "none";
+msg2.style.display = "none";
+
+// START FIRST MESSAGE AFTER PAGE LOAD
 setTimeout(()=>{
-    black.style.opacity=1;
+    msg1.style.animation = "scrollUp 25s linear forwards";
+},2000);
+
+// WHEN MSG1 FINISHES → BLACK SCREEN
+msg1.addEventListener("animationend",()=>{
+    black.style.opacity = 1;
 
     setTimeout(()=>{
-        title.style.opacity=1;
-        title.style.animation="titleUp 2.5s ease forwards";
+        title.style.opacity = 1;
+        title.style.animation = "titleUp 2.5s ease forwards";
 
         setTimeout(()=>{
             title.classList.add("title-top");
             flashPhotos();
         },3000);
-
     },1500);
-},15000);
+});
 
-/* 🔥 AFTER FLASH */
+// AFTER FLASH → PINK → MSG2
 function endFlash(){
+    title.style.opacity = 0;
+
     setTimeout(()=>{
-        // Fade out title smoothly
-        title.style.transition = "opacity 1.5s ease";
-        title.style.opacity = 0;
-
-        // Remove it from DOM after fade
-        setTimeout(()=>{
-            title.remove();          // 🔥 fully gone
-        },1000);
-
-        // Fade back to pink background
+        title.remove();
         black.style.opacity = 0;
 
-        // Show final message
-        msg2.style.display = "block";
+        setTimeout(()=>{
+            msg2.style.display = "block";
+            msg2.style.animation = "none";          // reset
+            msg2.offsetHeight;                      // force reflow
+            msg2.style.animation = "scrollUp 26s linear forwards";
+        },3000);
     },2000);
 }
+
 </script>
 
 </body>
