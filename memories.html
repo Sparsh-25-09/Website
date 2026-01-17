@@ -149,47 +149,51 @@ const photos=[
  "simages/WhatsApp Image 2026-01-17 at 12.21.37 (2).jpeg",
  "dimages/WhatsApp Image 2026-01-17 at 12.21.40.jpeg",
  "simages/WhatsApp Image 2026-01-17 at 12.21.37.jpeg",
- "dimages\WhatsApp Image 2026-01-17 at 12.21.41.jpeg",
- "simages\WhatsApp Image 2026-01-17 at 12.21.38.jpeg",
- "dimages\WhatsApp Image 2026-01-17 at 12.25.42.jpeg",
- "simages\WhatsApp Image 2026-01-17 at 12.25.41.jpeg",
- "dimages\WhatsApp Image 2026-01-17 at 12.25.43 (1).jpeg",
- "simages\WhatsApp Image 2026-01-17 at 12.25.43.jpeg",
- "dimages\WhatsApp Image 2026-01-17 at 12.25.43.jpeg",
- "simages\WhatsApp Image 2026-01-17 at 12.25.46 (1).jpeg",
- "dimages\WhatsApp Image 2026-01-17 at 12.25.45.jpeg",
- "simages\WhatsApp Image 2026-01-17 at 12.25.46 (2).jpeg",
- "dimages\WhatsApp Image 2026-01-17 at 12.25.47.jpeg",
- "simages\WhatsApp Image 2026-01-17 at 12.25.46.jpeg",
- "dimages\WhatsApp Image 2026-01-17 at 12.25.48 (1).jpeg",
- "simages\WhatsApp Image 2026-01-17 at 12.25.48.jpeg",
- "dimages\WhatsApp Image 2026-01-17 at 12.25.48.jpeg",
- "",
-
-
-
- 
+ "dimages/WhatsApp Image 2026-01-17 at 12.21.41.jpeg",
+ "simages/WhatsApp Image 2026-01-17 at 12.21.38.jpeg",
+ "dimages/WhatsApp Image 2026-01-17 at 12.25.42.jpeg",
+ "simages/WhatsApp Image 2026-01-17 at 12.25.41.jpeg",
+ "dimages/WhatsApp Image 2026-01-17 at 12.25.43 (1).jpeg",
+ "simages/WhatsApp Image 2026-01-17 at 12.25.43.jpeg",
+ "dimages/WhatsApp Image 2026-01-17 at 12.25.43.jpeg",
+ "simages/WhatsApp Image 2026-01-17 at 12.25.46 (1).jpeg",
+ "dimages/WhatsApp Image 2026-01-17 at 12.25.45.jpeg",
+ "simages/WhatsApp Image 2026-01-17 at 12.25.46 (2).jpeg",
+ "dimages/WhatsApp Image 2026-01-17 at 12.25.47.jpeg",
+ "simages/WhatsApp Image 2026-01-17 at 12.25.46.jpeg",
+ "dimages/WhatsApp Image 2026-01-17 at 12.25.48 (1).jpeg",
+ "simages/WhatsApp Image 2026-01-17 at 12.25.48.jpeg",
+ "dimages/WhatsApp Image 2026-01-17 at 12.25.48.jpeg",
+ "simages/WhatsApp Image 2026-01-17 at 12.21.36.jpeg",
+ "images/WhatsApp Image 2026-01-16 at 16.42.52.jpeg", 
+ "images/WhatsApp Image 2026-01-16 at 16.53.43.jpeg",
+ "images/WhatsApp Image 2026-01-17 at 11.28.34.jpeg",
+ "images/WhatsApp Image 2026-01-17 at 11.28.39.jpeg",
 ];
 
 function flashPhotos(){
-    let count=0;
-    const interval=setInterval(()=>{
-        if(count>20){
+    const shuffled = [...photos].sort(()=>Math.random()-0.5);
+
+    let index = 0;
+
+    const interval = setInterval(()=>{
+        if(index >= shuffled.length){
             clearInterval(interval);
             endFlash();
             return;
         }
 
-        const img=document.createElement("img");
-        img.src=photos[Math.floor(Math.random()*photos.length)];
-        img.className="flash";
-        img.style.left=Math.random()*(innerWidth-240)+"px";
-        img.style.top=Math.random()*(innerHeight-320)+"px";
+        const img = document.createElement("img");
+        img.src = shuffled[index];
+        img.className = "flash";
+        img.style.left = Math.random()*(innerWidth-240)+"px";
+        img.style.top = Math.random()*(innerHeight-320)+"px";
         document.body.appendChild(img);
-        setTimeout(()=>img.remove(),1400);
 
-        count++;
-    },300);
+        setTimeout(()=>img.remove(),2000);   // 👈 visible longer
+
+        index++;
+    }, 900);   // 👈 each photo duration
 }
 
 const black=document.getElementById("black");
