@@ -48,6 +48,7 @@ body{
 }
 @keyframes scrollUp{
     to{ bottom:120%; }
+    to{ transform:translateX(-50%) translateY(-260vh);}
 }
 
 /* 🌑 BLACK SCREEN */
@@ -100,6 +101,14 @@ body{
     40%{opacity:1;}
     100%{opacity:0; transform:scale(1);}
 }
+
+#msg2{ 
+    position:fixed;
+    left:50%;
+    transform:translateX(-50%) translateY(120vh);
+}
+
+#msg1{ transform:none !important; left:0; }
 </style>
 </head>
 
@@ -137,8 +146,8 @@ body{
 
 <div class="scrollMsg" id="msg2" style="display:none;">
     I was never good with words…<br><br>
-    and i surely shows you that I don't care much and not give u time<br><br>
-    i am bad in expressing the feelings<br><br>
+    and I surely shows you that I don't care much and not give you time<br><br>
+    I am bad in expressing the feelings...you know that<br><br>
     But with you, even my silence learned how to love ❤️<br><br>
 
     In these months, you became my favorite habit,<br><br> 
@@ -235,7 +244,7 @@ msg2.style.display = "none";
 
 // START FIRST MESSAGE AFTER PAGE LOAD
 setTimeout(()=>{
-    msg1.style.animation = "scrollUp 25s linear forwards";
+    msg1.style.animation = "scrollUp 30s linear forwards";
 },2000);
 
 // WHEN MSG1 FINISHES → BLACK SCREEN
@@ -262,14 +271,12 @@ function endFlash(){
         black.style.opacity = 0;
 
         setTimeout(()=>{
-            msg2.style.display = "block";
-            msg2.style.animation = "none";          // reset
-            msg2.offsetHeight;                      // force reflow
-            msg2.style.animation = "scrollUp 26s linear forwards";
+            msg2.style.display="block";
+            msg2.style.animation="scrollUp 55s linear forwards";
         },3000);
+
     },2000);
 }
-
 </script>
 
 </body>
